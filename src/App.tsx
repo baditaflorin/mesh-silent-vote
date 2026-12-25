@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { VoteRoom } from "./features/vote/VoteRoom";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -8,10 +8,6 @@ const STORAGE = {
   room: `${appConfig.storagePrefix}:room`,
   peer: `${appConfig.storagePrefix}:peerId`,
 };
-
-function readString(key: string, fallback: string): string {
-  return localStorage.getItem(key) ?? fallback;
-}
 
 function ensurePeerId(): string {
   const existing = localStorage.getItem(STORAGE.peer);
@@ -22,7 +18,7 @@ function ensurePeerId(): string {
 }
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => readString(STORAGE.room, "default"));
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [roomOpen, setRoomOpen] = useState(false);
   const peerId = useMemo(() => ensurePeerId(), []);
 
